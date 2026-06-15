@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS DIGITAL SOLUTIONS | ビジネスを止めない、強いシステムを。</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a0f1e;
+    --navy-mid: #0d1530;
+    --navy-light: #111d3c;
+    --blue: #1e40af;
+    --cyan: #06b6d4;
+    --cyan-light: #22d3ee;
+    --white: #f8fafc;
+    --gray: #94a3b8;
+    --gray-light: #cbd5e1;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans JP', 'Inter', sans-serif;
+    background-color: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* ===== CANVAS BACKGROUND ===== */
+  #hero-canvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+  }
+
+  /* ===== HEADER ===== */
+  #header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    transition: all 0.4s ease;
+    padding: 20px 0;
+  }
+  #header.scrolled {
+    background: rgba(10, 15, 30, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(6, 182, 212, 0.15);
+    padding: 12px 0;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+  }
+
+  .logo-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    background: linear-gradient(90deg, #ffffff, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ===== GRADIENT TEXT ===== */
+  .grad-text {
+    background: linear-gradient(135deg, #ffffff 0%, #22d3ee 50%, #818cf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .grad-cyan {
+    background: linear-gradient(90deg, #06b6d4, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #06b6d4, #3b82f6);
+    color: white;
+    font-weight: 700;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(6,182,212,0.4);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 40px rgba(6,182,212,0.6);
+  }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: white;
+    font-weight: 600;
+    padding: 13px 30px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn-outline:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(6,182,212,0.6);
+    transform: translateY(-2px);
+  }
+
+  /* ===== GLASS CARD ===== */
+  .glass-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all 0.35s ease;
+  }
+  .glass-card:hover {
+    background: rgba(6,182,212,0.06);
+    border-color: rgba(6,182,212,0.3);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(6,182,212,0.12);
+  }
+
+  /* ===== SECTION COMMON ===== */
+  .section-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    border: 1px solid rgba(6,182,212,0.4);
+    padding: 4px 14px;
+    border-radius: 50px;
+    margin-bottom: 16px;
+  }
+
+  /* ===== HERO STATS ===== */
+  .stat-item {
+    text-align: center;
+    padding: 20px 30px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-item:last-child { border-right: none; }
+
+  /* ===== PROBLEM CARDS ===== */
+  .problem-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 24px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+  .problem-card:hover {
+    background: rgba(6,182,212,0.05);
+    border-color: rgba(6,182,212,0.25);
+    transform: translateX(4px);
+  }
+
+  /* ===== SERVICE CARDS ===== */
+  .service-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+  }
+
+  /* ===== STRENGTH CARDS ===== */
+  .strength-num {
+    font-family: 'Inter', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(135deg, #06b6d4, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ===== CASE CARDS ===== */
+  .case-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 50px;
+    background: rgba(6,182,212,0.15);
+    color: var(--cyan-light);
+    border: 1px solid rgba(6,182,212,0.3);
+  }
+
+  /* ===== STEP ===== */
+  .step-line {
+    position: absolute;
+    top: 28px;
+    left: calc(50% + 28px);
+    right: calc(-50% + 28px);
+    height: 2px;
+    background: linear-gradient(90deg, rgba(6,182,212,0.5), rgba(129,140,248,0.2));
+  }
+
+  /* ===== PRICE CARDS ===== */
+  .price-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 40px 32px;
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .price-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #06b6d4, #818cf8);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .price-card:hover {
+    background: rgba(6,182,212,0.05);
+    border-color: rgba(6,182,212,0.3);
+    transform: translateY(-8px);
+    box-shadow: 0 24px 60px rgba(6,182,212,0.15);
+  }
+  .price-card:hover::before { opacity: 1; }
+  .price-card.featured {
+    background: rgba(6,182,212,0.08);
+    border-color: rgba(6,182,212,0.4);
+  }
+  .price-card.featured::before { opacity: 1; }
+
+  /* ===== TECH TAGS ===== */
+  .tech-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.25s ease;
+    cursor: default;
+  }
+  .tech-tag:hover {
+    background: rgba(6,182,212,0.12);
+    border-color: rgba(6,182,212,0.4);
+    transform: translateY(-2px);
+  }
+
+  /* ===== FAQ ===== */
+  .faq-item {
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .faq-btn {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 0;
+    text-align: left;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+    gap: 16px;
+  }
+  .faq-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(6,182,212,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    color: var(--cyan);
+    font-size: 1.1rem;
+  }
+  .faq-btn.open .faq-icon {
+    background: rgba(6,182,212,0.15);
+    transform: rotate(45deg);
+  }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    color: var(--gray-light);
+    font-size: 0.93rem;
+    line-height: 1.8;
+  }
+  .faq-answer.open {
+    max-height: 200px;
+    padding-bottom: 20px;
+  }
+
+  /* ===== SCROLL ANIMATION ===== */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .fade-up-delay-1 { transition-delay: 0.1s; }
+  .fade-up-delay-2 { transition-delay: 0.2s; }
+  .fade-up-delay-3 { transition-delay: 0.3s; }
+  .fade-up-delay-4 { transition-delay: 0.4s; }
+  .fade-up-delay-5 { transition-delay: 0.5s; }
+
+  /* ===== MOBILE MENU ===== */
+  #mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(10,15,30,0.97);
+    z-index: 99;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+  }
+  #mobile-menu.open { display: flex; }
+
+  /* ===== DIVIDER ===== */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(6,182,212,0.3), transparent);
+    margin: 0 auto;
+    max-width: 800px;
+  }
+
+  /* ===== GLOW ===== */
+  .glow-dot {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+
+  /* ===== NAV LINK ===== */
+  .nav-link {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--cyan);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+  .nav-link:hover { color: white; }
+  .nav-link:hover::after { transform: scaleX(1); }
+
+  /* ===== CONTACT FORM AREA ===== */
+  .contact-input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 14px 18px;
+    color: white;
+    font-size: 0.95rem;
+    font-family: 'Noto Sans JP', sans-serif;
+    transition: border-color 0.3s;
+    outline: none;
+  }
+  .contact-input:focus {
+    border-color: rgba(6,182,212,0.5);
+    background: rgba(6,182,212,0.04);
+  }
+  .contact-input::placeholder { color: rgba(255,255,255,0.3); }
+
+  /* ===== COUNTER ANIMATION ===== */
+  .counter { display: inline-block; }
+
+  /* ===== HERO DASHBOARD VISUAL ===== */
+  .dashboard-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 16px;
+    backdrop-filter: blur(8px);
+  }
+  .bar-chart-bar {
+    border-radius: 4px 4px 0 0;
+    transition: height 1s ease;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: rgba(6,182,212,0.4); border-radius: 3px; }
+
+  @media (max-width: 768px) {
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .stat-item:last-child { border-bottom: none; }
+    .step-line { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== MOBILE MENU ===== -->
+<div id="mobile-menu">
+  <button onclick="closeMobileMenu()" class="absolute top-6 right-6 text-white text-3xl">&times;</button>
+  <a href="#issues" onclick="closeMobileMenu()" class="text-white text-xl font-semibold hover:text-cyan-400 transition-colors">課題解決</a>
+  <a href="#services" onclick="closeMobileMenu()" class="text-white text-xl font-semibold hover:text-cyan-400 transition-colors">サービス</a>
+  <a href="#cases" onclick="closeMobileMenu()" class="text-white text-xl font-semibold hover:text-cyan-400 transition-colors">開発実績</a>
+  <a href="#flow" onclick="closeMobileMenu()" class="text-white text-xl font-semibold hover:text-cyan-400 transition-colors">導入の流れ</a>
+  <a href="#pricing" onclick="closeMobileMenu()" class="text-white text-xl font-semibold hover:text-cyan-400 transition-colors">料金</a>
+  <a href="#faq" onclick="closeMobileMenu()" class="text-white text-xl font-semibold hover:text-cyan-400 transition-colors">FAQ</a>
+  <a href="#contact" onclick="closeMobileMenu()" class="btn-primary mt-4">お問い合わせ</a>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+    <a href="#" class="logo-text tracking-widest">NEXUS DIGITAL SOLUTIONS</a>
+    <!-- Desktop Nav -->
+    <nav class="hidden lg:flex items-center gap-8">
+      <a href="#issues" class="nav-link">課題解決</a>
+      <a href="#services" class="nav-link">サービス</a>
+      <a href="#cases" class="nav-link">開発実績</a>
+      <a href="#flow" class="nav-link">導入の流れ</a>
+      <a href="#pricing" class="nav-link">料金</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <a href="#contact" class="hidden lg:inline-flex btn-primary text-sm py-3 px-6">お問い合わせ</a>
+      <button id="menu-btn" onclick="openMobileMenu()" class="lg:hidden flex flex-col gap-1.5 p-2">
+        <span class="block w-6 h-0.5 bg-white"></span>
+        <span class="block w-6 h-0.5 bg-white"></span>
+        <span class="block w-4 h-0.5 bg-white"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="hero" class="relative min-h-screen flex items-center overflow-hidden pt-20">
+  <canvas id="hero-canvas"></canvas>
+
+  <!-- Glow effects -->
+  <div class="glow-dot w-96 h-96 bg-cyan-500 opacity-10" style="top:-100px;left:-100px;"></div>
+  <div class="glow-dot w-80 h-80 bg-indigo-600 opacity-10" style="bottom:0;right:0;"></div>
+
+  <div class="max-w-7xl mx-auto px-6 w-full relative z-10 py-20">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Left: Copy -->
+      <div>
+        <div class="section-label mb-6">IT System Development & DX Support</div>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-6">
+          <span class="grad-text">ビジネスを止めない、</span><br>
+          <span class="grad-text">強いシステムを。</span>
+        </h1>
+        <p class="text-slate-300 text-lg leading-relaxed mb-10 max-w-xl">
+          Webシステム開発、業務自動化、AI導入支援まで。<br>
+          現場の課題を整理し、成果につながるデジタル基盤を構築します。
+        </p>
+        <div class="flex flex-wrap gap-4 mb-14">
+          <a href="#contact" class="btn-primary">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+            無料相談をする
+          </a>
+          <a href="#services" class="btn-outline">
+            サービスを見る
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03]">
+          <div class="stat-item">
+            <div class="text-2xl md:text-3xl font-black grad-cyan"><span class="counter" data-target="120">0</span>件以上</div>
+            <div class="text-xs text-slate-400 mt-1">開発プロジェクト</div>
+          </div>
+          <div class="stat-item">
+            <div class="text-2xl md:text-3xl font-black grad-cyan"><span class="counter" data-target="3000">0</span>h以上</div>
+            <div class="text-xs text-slate-400 mt-1">月間業務削減時間</div>
+          </div>
+          <div class="stat-item">
+            <div class="text-2xl md:text-3xl font-black grad-cyan"><span class="counter" data-target="94">0</span>%</div>
+            <div class="text-xs text-slate-400 mt-1">継続率</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Dashboard Visual -->
+      <div class="hidden lg:block relative">
+        <div class="relative">
+          <!-- Main dashboard card -->
+          <div class="dashboard-card mb-4 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <div class="text-xs text-slate-400 mb-1">システム稼働状況</div>
+                <div class="text-lg font-bold text-white">ダッシュボード</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                <span class="text-xs text-green-400">稼働中</span>
+              </div>
+            </div>
+            <!-- Bar chart -->
+            <div class="flex items-end gap-2 h-28 mb-3">
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <div class="w-full bar-chart-bar bg-gradient-to-t from-cyan-600 to-cyan-400" style="height:60%"></div>
+                <span class="text-xs text-slate-500">月</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <div class="w-full bar-chart-bar bg-gradient-to-t from-cyan-600 to-cyan-400" style="height:80%"></div>
+                <span class="text-xs text-slate-500">火</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <div class="w-full bar-chart-bar bg-gradient-to-t from-indigo-600 to-indigo-400" style="height:55%"></div>
+                <span class="text-xs text-slate-500">水</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <div class="w-full bar-chart-bar bg-gradient-to-t from-cyan-600 to-cyan-400" style="height:95%"></div>
+                <span class="text-xs text-slate-500">木</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <div class="w-full bar-chart-bar bg-gradient-to-t from-indigo-600 to-indigo-400" style="height:70%"></div>
+                <span class="text-xs text-slate-500">金</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <div class="w-full bar-chart-bar bg-gradient-to-t from-cyan-600 to-cyan-400" style="height:45%"></div>
+                <span class="text-xs text-slate-500">土</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <div class="w-full bar-chart-bar bg-gradient-to-t from-indigo-600 to-indigo-400" style="height:30%"></div>
+                <span class="text-xs text-slate-500">日</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="bg-white/5 rounded-lg p-3 text-center">
+                <div class="text-cyan-400 font-bold text-lg">98.7%</div>
+                <div class="text-xs text-slate-500">稼働率</div>
+              </div>
+              <div class="bg-white/5 rounded-lg p-3 text-center">
+                <div class="text-indigo-400 font-bold text-lg">1,247</div>
+                <div class="text-xs text-slate-500">今月処理件数</div>
+              </div>
+              <div class="bg-white/5 rounded-lg p-3 text-center">
+                <div class="text-green-400 font-bold text-lg">0件</div>
+                <div class="text-xs text-slate-500">エラー</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Code snippet card -->
+          <div class="dashboard-card mb-4 font-mono text-xs leading-relaxed">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-3 h-3 rounded-full bg-red-500/70"></span>
+              <span class="w-3 h-3 rounded-full bg-yellow-500/70"></span>
+              <span class="w-3 h-3 rounded-full bg-green-500/70"></span>
+              <span class="text-slate-500 ml-2">api/automation.ts</span>
+            </div>
+            <div class="text-slate-400">
+              <span class="text-indigo-400">const</span> <span class="text-cyan-300">automate</span> = <span class="text-indigo-400">async</span> () => {<br>
+              &nbsp;&nbsp;<span class="text-indigo-400">const</span> data = <span class="text-indigo-400">await</span> <span class="text-cyan-300">fetchOrders</span>();<br>
+              &nbsp;&nbsp;<span class="text-indigo-400">await</span> <span class="text-cyan-300">generateReport</span>(data);<br>
+              &nbsp;&nbsp;<span class="text-green-400">// ✓ 自動化完了</span><br>
+              };
+            </div>
+          </div>
+
+          <!-- AI chip card -->
+          <div class="dashboard-card flex items-center gap-4">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center text-lg flex-shrink-0">🤖</div>
+            <div class="flex-1">
+              <div class="text-sm font-semibold text-white mb-1">AI問い合わせ対応</div>
+              <div class="w-full bg-white/10 rounded-full h-1.5">
+                <div class="h-1.5 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400 animate-pulse" style="width:78%"></div>
+              </div>
+              <div class="text-xs text-slate-500 mt-1">処理中 78%</div>
+            </div>
+          </div>
+
+          <!-- Floating badge -->
+          <div class="absolute -top-4 -right-4 bg-gradient-to-br from-cyan-500 to-indigo-600 rounded-2xl px-4 py-3 shadow-2xl">
+            <div class="text-white text-xs font-bold">AI Powered</div>
+            <div class="text-white/80 text-xs">自動化 × 開発</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ISSUES ===== -->
+<section id="issues" class="py-24 relative">
+  <div class="section-divider mb-24"></div>
+  <div class="glow-dot w-72 h-72 bg-indigo-600 opacity-8" style="top:0;right:10%;"></div>
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 fade-up">
+      <div class="section-label">Business Challenges</div>
+      <h2 class="text-3xl md:text-4xl font-black mt-2">こんな業務課題は<span class="grad-text">ありませんか？</span></h2>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="problem-card fade-up fade-up-delay-1">
+        <div class="w-8 h-8 rounded-lg bg-red-500/15 flex items-center justify-center flex-shrink-0 text-red-400 text-lg">📋</div>
+        <p class="text-slate-300 text-sm leading-relaxed">Excelや紙での管理が<strong class="text-white">限界</strong>になっている</p>
+      </div>
+      <div class="problem-card fade-up fade-up-delay-2">
+        <div class="w-8 h-8 rounded-lg bg-orange-500/15 flex items-center justify-center flex-shrink-0 text-orange-400 text-lg">📂</div>
+        <p class="text-slate-300 text-sm leading-relaxed">顧客情報や案件情報が<strong class="text-white">バラバラ</strong>に管理されている</p>
+      </div>
+      <div class="problem-card fade-up fade-up-delay-3">
+        <div class="w-8 h-8 rounded-lg bg-yellow-500/15 flex items-center justify-center flex-shrink-0 text-yellow-400 text-lg">⏱️</div>
+        <p class="text-slate-300 text-sm leading-relaxed">手作業の入力・確認・転記に<strong class="text-white">時間がかかっている</strong></p>
+      </div>
+      <div class="problem-card fade-up fade-up-delay-1">
+        <div class="w-8 h-8 rounded-lg bg-purple-500/15 flex items-center justify-center flex-shrink-0 text-purple-400 text-lg">💻</div>
+        <p class="text-slate-300 text-sm leading-relaxed">既存システムが<strong class="text-white">古く、使いにくい</strong></p>
+      </div>
+      <div class="problem-card fade-up fade-up-delay-2">
+        <div class="w-8 h-8 rounded-lg bg-cyan-500/15 flex items-center justify-center flex-shrink-0 text-cyan-400 text-lg">🤖</div>
+        <p class="text-slate-300 text-sm leading-relaxed">AIや自動化を導入したいが、<strong class="text-white">何から始めればいいかわからない</strong></p>
+      </div>
+      <div class="problem-card fade-up fade-up-delay-3">
+        <div class="w-8 h-8 rounded-lg bg-blue-500/15 flex items-center justify-center flex-shrink-0 text-blue-400 text-lg">👥</div>
+        <p class="text-slate-300 text-sm leading-relaxed">社内にIT担当者が少なく、<strong class="text-white">開発を進められない</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONCEPT ===== -->
+<section id="concept" class="py-24 relative">
+  <div class="section-divider mb-24"></div>
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="glass-card p-12 md:p-16 text-center relative overflow-hidden fade-up">
+      <div class="glow-dot w-64 h-64 bg-cyan-500 opacity-10" style="top:-80px;left:-80px;"></div>
+      <div class="glow-dot w-64 h-64 bg-indigo-600 opacity-10" style="bottom:-80px;right:-80px;"></div>
+      <div class="section-label mb-6">Our Philosophy</div>
+      <h2 class="text-3xl md:text-4xl font-black mb-8 leading-tight">
+        業務を理解し、<span class="grad-text">使われるシステムを</span>設計する。
+      </h2>
+      <p class="text-slate-300 text-lg leading-relaxed max-w-3xl mx-auto">
+        NEXUS DIGITAL SOLUTIONSは、ただ言われた通りに開発する会社ではありません。<br>
+        現場の業務フローを整理し、必要な機能を見極め、<strong class="text-white">実際に使われ続けるシステム</strong>を設計します。<br>
+        小さな業務改善から、本格的なWebシステム開発、AI活用まで、企業の成長に合わせたデジタル化を支援します。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services" class="py-24 relative">
+  <div class="section-divider mb-24"></div>
+  <div class="glow-dot w-80 h-80 bg-cyan-500 opacity-8" style="top:0;left:-100px;"></div>
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 fade-up">
+      <div class="section-label">Services</div>
+      <h2 class="text-3xl md:text-4xl font-black mt-2">提供<span class="grad-text">サービス</span></h2>
+      <p class="text-slate-400 mt-4 max-w-xl mx-auto">課題の種類・規模に合わせて、最適なソリューションをご提案します。</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Service 1 -->
+      <div class="glass-card p-8 fade-up fade-up-delay-1">
+        <div class="service-icon bg-gradient-to-br from-cyan-500/20 to-cyan-500/5 border border-cyan-500/20">🖥️</div>
+        <h3 class="text-lg font-bold mb-3 text-white">Webシステム開発</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">予約管理、顧客管理、業務管理、社内ポータルなど、業務に合わせたシステムを開発します。</p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="text-xs px-2 py-1 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">React</span>
+          <span class="text-xs px-2 py-1 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">Next.js</span>
+          <span class="text-xs px-2 py-1 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">Laravel</span>
+        </div>
+      </div>
+      <!-- Service 2 -->
+      <div class="glass-card p-8 fade-up fade-up-delay-2">
+        <div class="service-icon bg-gradient-to-br from-indigo-500/20 to-indigo-500/5 border border-indigo-500/20">⚙️</div>
+        <h3 class="text-lg font-bold mb-3 text-white">業務自動化</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">請求書作成、データ入力、通知、レポート作成などの繰り返し業務を自動化します。</p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="text-xs px-2 py-1 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Make</span>
+          <span class="text-xs px-2 py-1 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Zapier</span>
+          <span class="text-xs px-2 py-1 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">GAS</span>
+        </div>
+      </div>
+      <!-- Service 3 -->
+      <div class="glass-card p-8 fade-up fade-up-delay-3">
+        <div class="service-icon bg-gradient-to-br from-purple-500/20 to-purple-500/5 border border-purple-500/20">🤖</div>
+        <h3 class="text-lg font-bold mb-3 text-white">AI導入支援</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">生成AI、チャットボット、文章生成、問い合わせ対応、データ分析などの活用を支援します。</p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="text-xs px-2 py-1 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">OpenAI</span>
+          <span class="text-xs px-2 py-1 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">Claude</span>
+          <span class="text-xs px-2 py-1 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">RAG</span>
+        </div>
+      </div>
+      <!-- Service 4 -->
+      <div class="glass-card p-8 fade-up fade-up-delay-1">
+        <div class="service-icon bg-gradient-to-br from-blue-500/20 to-blue-500/5 border border-blue-500/20">🚀</div>
+        <h3 class="text-lg font-bold mb-3 text-white">SaaS開発</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">新規事業向けのSaaS、管理画面、決済機能、ユーザー管理機能などを構築します。</p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="text-xs px-2 py-1 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Stripe</span>
+          <span class="text-xs px-2 py-1 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Supabase</span>
+          <span class="text-xs px-2 py-1 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">AWS</span>
+        </div>
+      </div>
+      <!-- Service 5 -->
+      <div class="glass-card p-8 fade-up fade-up-delay-2">
+        <div class="service-icon bg-gradient-to-br from-teal-500/20 to-teal-500/5 border border-teal-500/20">🌐</div>
+        <h3 class="text-lg font-bold mb-3 text-white">Webサイト制作</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">企業サイト、採用サイト、LP、サービスサイトなど、成果につながるWebサイトを制作します。</p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="text-xs px-2 py-1 rounded bg-teal-500/10 text-teal-400 border border-teal-500/20">SEO対応</span>
+          <span class="text-xs px-2 py-1 rounded bg-teal-500/10 text-teal-400 border border-teal-500/20">CMS</span>
+          <span class="text-xs px-2 py-1 rounded bg-teal-500/10 text-teal-400 border border-teal-500/20">高速化</span>
+        </div>
+      </div>
+      <!-- Service 6 -->
+      <div class="glass-card p-8 fade-up fade-up-delay-3">
+        <div class="service-icon bg-gradient-to-br from-green-500/20 to-green-500/5 border border-green-500/20">🔧</div>
+        <h3 class="text-lg font-bold mb-3 text-white">保守・運用サポート</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">公開後の改善、機能追加、セキュリティ対応、運用相談まで継続的に支援します。</p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="text-xs px-2 py-1 rounded bg-green-500/10 text-green-400 border border-green-500/20">月次レポート</span>
+          <span class="text-xs px-2 py-1 rounded bg-green-500/10 text-green-400 border border-green-500/20">24h監視</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STRENGTHS ===== -->
+<section id="strengths" class="py-24 relative">
+  <div class="section-divider mb-24"></div>
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 fade-up">
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="text-3xl md:text-4xl font-black mt-2">選ばれる<span class="grad-text">3つの理由</span></h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="glass-card p-10 text-center fade-up fade-up-delay-1">
+        <div class="strength-num mb-4">01</div>
+        <h3 class="text-xl font-bold mb-4 text-white">業務設計から開発まで<br>一気通貫</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">ヒアリング・要件定義・設計・開発・テスト・納品まで、一貫して対応。外部への丸投げなし、責任ある体制で進めます。</p>
+      </div>
+      <div class="glass-card p-10 text-center fade-up fade-up-delay-2">
+        <div class="strength-num mb-4">02</div>
+        <h3 class="text-xl font-bold mb-4 text-white">AI・自動化に強い<br>提案力</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">最新のAI技術・自動化ツールを熟知。「何ができるか」ではなく「何をすべきか」を現場目線で提案します。</p>
+      </div>
+      <div class="glass-card p-10 text-center fade-up fade-up-delay-3">
+        <div class="strength-num mb-4">03</div>
+        <h3 class="text-xl font-bold mb-4 text-white">納品後も改善し続ける<br>運用サポート</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">システムは納品がゴールではありません。使い続けることで価値が生まれる。継続的な改善・保守で長期的に支援します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CASES ===== -->
+<section id="cases" class="py-24 relative">
+  <div class="section-divider mb-24"></div>
+  <div class="glow-dot w-80 h-80 bg-indigo-600 opacity-8" style="bottom:0;right:-100px;"></div>
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 fade-up">
+      <div class="section-label">Case Studies</div>
+      <h2 class="text-3xl md:text-4xl font-black mt-2">開発<span class="grad-text">実績</span></h2>
+      <p class="text-slate-400 mt-4">※掲載内容はポートフォリオ用の架空情報です</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <!-- Case 1 -->
+      <div class="glass-card p-8 fade-up fade-up-delay-1">
+        <div class="flex items-start justify-between mb-5">
+          <div>
+            <span class="case-tag">建設業</span>
+            <h3 class="text-lg font-bold text-white mt-3">案件管理システム</h3>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500/20 to-orange-500/5 border border-orange-500/20 flex items-center justify-center text-2xl">🏗️</div>
+        </div>
+        <div class="space-y-3">
+          <div class="flex gap-3">
+            <span class="text-xs font-bold text-red-400 w-10 flex-shrink-0 mt-0.5">課題</span>
+            <p class="text-slate-400 text-sm">案件情報がExcel管理で属人化していた</p>
+          </div>
+          <div class="flex gap-3">
+            <span class="text-xs font-bold text-cyan-400 w-10 flex-shrink-0 mt-0.5">解決</span>
+            <p class="text-slate-400 text-sm">案件・顧客・見積・進捗を一元管理するシステムを構築</p>
+          </div>
+          <div class="flex gap-3">
+            <span class="text-xs font-bold text-green-400 w-10 flex-shrink-0 mt-0.5">成果</span>
+            <p class="text-slate-300 text-sm font-semibold">確認作業を約60%削減</p>
+          </div>
+        </div>
+        <div class="mt-5 pt-5 border-t border-white/5 flex flex-wrap gap-2">
+          <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400">React</span>
+          <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400">Laravel</span>
+          <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400">MySQL</span>
+        </div>
+      </div>
+      <!-- Case 2 -->
+      <div class="glass-card p-8 fade-up fade-up-delay-2">
+        <div class="flex items-start justify-between mb-5">
+          <div>
+            <span class="case-tag">美容・サロン</span>
+            <h3 class="text-lg font-bold text-white mt-3">予約管理システム</h3>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500/20 to-pink-500/5 border border-pink-500/20 flex items-center justify-center text-2xl">💇</div>
+        </div>
+        <div class="space-y-3">
+          <div class="flex gap-3">
+            <span class="text-xs font-bold text-red-400 w-10 flex-shrink-0 mt-0.5">課題</span>
+            <p class="text-slate-400 text-sm">電話予約とDM予約が混在し、管理が煩雑だった</p>
+          </div>
+          <div class="flex gap-3">
+            <span class="text-xs font-bold text-cyan-400 w-10 flex-shrink-0 mt-0.5">解決</span>
+            <p class="text-slate-400 text-sm">予約・顧客・来店履歴を管理画面で統合</p>
+          </div>
+          <div class="flex gap-3">
+            <span class="text-xs font-bold text-green-400 w-10 flex-shrink-0 mt-0.5">成果</span>
+            <p class="text-slate-300 text-sm font-semibold">予約管理のミスを大幅に削減</p>
+          </div>
+        </div>
+        <div class="mt-5 pt-5 border-t border-white/5 flex flex-wrap gap-2">
+          <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400">Next.js</span>
+          <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400">Supabase</span>
+          <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400">Stripe</span>
+        </div>
+      </div>
+      <!-- Case 3 -->
+      <div class="glass-card p-8 fade-up fade-up-delay-1">
+        <div class="flex items-start justify-between mb-5">
+          <div>
+            <span class="case-tag">士業・法律</span>
+            <h3 class="text-lg font-bold text-white mt-3">AI問い合わせ対応チャットボット</h3>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-purple-500/5 border border-purple-500/20 flex items-center justify-center text-2xl">⚖️</div>
+        </div>
+        <div class="space-y-3">
+          <div class="flex gap-3">
+            <span class="text-xs font-bold text-red-400 w-10 flex-shrink-0 mt-0.5">課題</span>
+            <p class="text-slate-400 text-sm">よくある質問への対応に時間がかかっていた</p>
+          </div>
+          <div class="flex gap-3">
+            <span class="text-xs font-bold text-cyan-400 w-10 flex-shrink-0 mt-0.5">解決</span>
+            <p class="text-slate-400 text-sm">FAQと問い合わせ導線をAIチャットで整理・自動化</p>
+          </div>
+          <div class="flex gap-3">
+            <span class="text-xs font-bold text-green-400 w-10 flex-shrink-0 mt-0.5">成果</span>
+            <p class="text-slate-300 text-sm font-semibold">初回対応の負担を大幅に軽減</p>
+          </div>
+        </div>
+        <div class="mt-5 pt-5 border-t border-white/5 flex flex-wrap gap-2">
+          <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400">OpenAI API</span>
+          <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400">Python</span>
+          <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400">FastAPI</span>
+        </div>
+      </div>
+      <!-- Case 4 -->
+      <div class="glass-card p-8 fade-up fade-up-delay-2">
+        <div class="flex items-start justify-between mb-5">
+          <div>
+            <span class="case-tag">小売業</span>
+            <h3 class="text-lg font-bold text-white mt-3">売上分析ダッシュボード</h3>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500/20 to-green-500/5 border border-green-500/20 flex items-center justify-center text-2xl">📊</div>
+        </div>
+        <div class="space-y-3">
+          <div class="flex gap-3">
+            <span class="text-xs font-bold text-red-400 w-10 flex-shrink-0 mt-0.5">課題</span>
+            <p class="text-slate-400 text-sm">売上データの集計に時間がかかっていた</p>
+          </div>
+          <div class="flex gap-3">
+            <span class="text-xs font-bold text-cyan-400 w-10 flex-shrink-0 mt-0.5">解決</span>
+            <p class="text-slate-400 text-sm">日次売上・商品別売上・在庫状況をリアルタイム可視化</p>
+          </div>
+          <div class="flex gap-3">
+            <span class="text-xs font-bold text-green-400 w-10 flex-shrink-0 mt-0.5">成果</span>
+            <p class="text-slate-300 text-sm font-semibold">経営判断に必要な数字を即時確認可能に</p>
+          </div>
+        </div>
+        <div class="mt-5 pt-5 border-t border-white/5 flex flex-wrap gap-2">
+          <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400">React</span>
+          <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400">PostgreSQL</span>
+          <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400">Google Cloud</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FLOW ===== -->
+<section id="flow" class="py-24 relative">
+  <div class="section-divider mb-24"></div>
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 fade-up">
+      <div class="section-label">Process</div>
+      <h2 class="text-3xl md:text-4xl font-black mt-2">導入の<span class="grad-text">流れ</span></h2>
+      <p class="text-slate-400 mt-4">ご相談から納品まで、丁寧にサポートします。</p>
+    </div>
+    <!-- Desktop steps -->
+    <div class="hidden md:grid grid-cols-5 gap-4 fade-up">
+      <div class="text-center relative">
+        <div class="step-line"></div>
+        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-cyan-500 to-cyan-700 flex items-center justify-center text-white font-black text-lg mx-auto mb-4 shadow-lg shadow-cyan-500/30">1</div>
+        <div class="text-xs font-bold text-cyan-400 mb-2">STEP 1</div>
+        <h4 class="text-sm font-bold text-white mb-2">無料相談・<br>課題ヒアリング</h4>
+        <p class="text-xs text-slate-500">現状の課題や要望をお聞きします</p>
+      </div>
+      <div class="text-center relative">
+        <div class="step-line"></div>
+        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-cyan-600 to-indigo-600 flex items-center justify-center text-white font-black text-lg mx-auto mb-4 shadow-lg shadow-indigo-500/20">2</div>
+        <div class="text-xs font-bold text-cyan-400 mb-2">STEP 2</div>
+        <h4 class="text-sm font-bold text-white mb-2">業務フロー整理・<br>要件定義</h4>
+        <p class="text-xs text-slate-500">必要な機能を整理・明確化</p>
+      </div>
+      <div class="text-center relative">
+        <div class="step-line"></div>
+        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-indigo-600 to-indigo-700 flex items-center justify-center text-white font-black text-lg mx-auto mb-4 shadow-lg shadow-indigo-500/20">3</div>
+        <div class="text-xs font-bold text-cyan-400 mb-2">STEP 3</div>
+        <h4 class="text-sm font-bold text-white mb-2">画面設計・<br>デザイン作成</h4>
+        <p class="text-xs text-slate-500">UIモックアップで確認</p>
+      </div>
+      <div class="text-center relative">
+        <div class="step-line"></div>
+        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-indigo-700 to-purple-700 flex items-center justify-center text-white font-black text-lg mx-auto mb-4 shadow-lg shadow-purple-500/20">4</div>
+        <div class="text-xs font-bold text-cyan-400 mb-2">STEP 4</div>
+        <h4 class="text-sm font-bold text-white mb-2">開発・テスト</h4>
+        <p class="text-xs text-slate-500">品質を担保して実装</p>
+      </div>
+      <div class="text-center">
+        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-purple-700 to-purple-900 flex items-center justify-center text-white font-black text-lg mx-auto mb-4 shadow-lg shadow-purple-500/20">5</div>
+        <div class="text-xs font-bold text-cyan-400 mb-2">STEP 5</div>
+        <h4 class="text-sm font-bold text-white mb-2">納品・<br>運用サポート</h4>
+        <p class="text-xs text-slate-500">継続的な改善・保守</p>
+      </div>
+    </div>
+    <!-- Mobile steps -->
+    <div class="md:hidden space-y-4 fade-up">
+      <div class="flex gap-5 items-start">
+        <div class="flex flex-col items-center">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-500 to-cyan-700 flex items-center justify-center text-white font-black flex-shrink-0">1</div>
+          <div class="w-0.5 h-8 bg-gradient-to-b from-cyan-500/50 to-transparent mt-1"></div>
+        </div>
+        <div class="pb-4">
+          <div class="text-xs text-cyan-400 font-bold mb-1">STEP 1</div>
+          <h4 class="font-bold text-white mb-1">無料相談・課題ヒアリング</h4>
+          <p class="text-sm text-slate-400">現状の課題や要望をお聞きします</p>
+        </div>
+      </div>
+      <div class="flex gap-5 items-start">
+        <div class="flex flex-col items-center">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-600 to-indigo-600 flex items-center justify-center text-white font-black flex-shrink-0">2</div>
+          <div class="w-0.5 h-8 bg-gradient-to-b from-indigo-500/50 to-transparent mt-1"></div>
+        </div>
+        <div class="pb-4">
+          <div class="text-xs text-cyan-400 font-bold mb-1">STEP 2</div>
+          <h4 class="font-bold text-white mb-1">業務フロー整理・要件定義</h4>
+          <p class="text-sm text-slate-400">必要な機能を整理・明確化</p>
+        </div>
+      </div>
+      <div class="flex gap-5 items-start">
+        <div class="flex flex-col items-center">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-600 to-indigo-700 flex items-center justify-center text-white font-black flex-shrink-0">3</div>
+          <div class="w-0.5 h-8 bg-gradient-to-b from-indigo-500/50 to-transparent mt-1"></div>
+        </div>
+        <div class="pb-4">
+          <div class="text-xs text-cyan-400 font-bold mb-1">STEP 3</div>
+          <h4 class="font-bold text-white mb-1">画面設計・デザイン作成</h4>
+          <p class="text-sm text-slate-400">UIモックアップで確認</p>
+        </div>
+      </div>
+      <div class="flex gap-5 items-start">
+        <div class="flex flex-col items-center">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-700 to-purple-700 flex items-center justify-center text-white font-black flex-shrink-0">4</div>
+          <div class="w-0.5 h-8 bg-gradient-to-b from-purple-500/50 to-transparent mt-1"></div>
+        </div>
+        <div class="pb-4">
+          <div class="text-xs text-cyan-400 font-bold mb-1">STEP 4</div>
+          <h4 class="font-bold text-white mb-1">開発・テスト</h4>
+          <p class="text-sm text-slate-400">品質を担保して実装</p>
+        </div>
+      </div>
+      <div class="flex gap-5 items-start">
+        <div class="flex flex-col items-center">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-700 to-purple-900 flex items-center justify-center text-white font-black flex-shrink-0">5</div>
+        </div>
+        <div>
+          <div class="text-xs text-cyan-400 font-bold mb-1">STEP 5</div>
+          <h4 class="font-bold text-white mb-1">納品・運用サポート</h4>
+          <p class="text-sm text-slate-400">継続的な改善・保守</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section id="pricing" class="py-24 relative">
+  <div class="section-divider mb-24"></div>
+  <div class="glow-dot w-72 h-72 bg-cyan-500 opacity-8" style="top:0;left:50%;transform:translateX(-50%);"></div>
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 fade-up">
+      <div class="section-label">Pricing</div>
+      <h2 class="text-3xl md:text-4xl font-black mt-2">プロジェクトに合わせた<span class="grad-text">料金プラン</span></h2>
+      <p class="text-slate-500 mt-3 text-sm">※掲載内容はポートフォリオ用の架空情報です</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Light -->
+      <div class="price-card fade-up fade-up-delay-1">
+        <div class="text-xs font-bold text-slate-400 tracking-widest uppercase mb-4">Light Plan</div>
+        <h3 class="text-2xl font-black text-white mb-1">ライトプラン</h3>
+        <div class="text-4xl font-black grad-cyan my-5">¥300,000<span class="text-lg text-slate-400 font-normal">〜</span></div>
+        <p class="text-slate-400 text-sm mb-6">LP・小規模サイト・簡易ツール向け</p>
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-center gap-3 text-sm text-slate-300"><span class="text-cyan-400">✓</span> LP・コーポレートサイト</li>
+          <li class="flex items-center gap-3 text-sm text-slate-300"><span class="text-cyan-400">✓</span> 簡易フォーム・ツール</li>
+          <li class="flex items-center gap-3 text-sm text-slate-300"><span class="text-cyan-400">✓</span> レスポンシブ対応</li>
+          <li class="flex items-center gap-3 text-sm text-slate-300"><span class="text-cyan-400">✓</span> 1ヶ月サポート</li>
+        </ul>
+        <a href="#contact" class="btn-outline w-full justify-center">相談する</a>
+      </div>
+      <!-- Standard (featured) -->
+      <div class="price-card featured fade-up fade-up-delay-2">
+        <div class="absolute top-4 right-4 bg-gradient-to-r from-cyan-500 to-indigo-500 text-white text-xs font-bold px-3 py-1 rounded-full">人気No.1</div>
+        <div class="text-xs font-bold text-cyan-400 tracking-widest uppercase mb-4">Standard Plan</div>
+        <h3 class="text-2xl font-black text-white mb-1">スタンダードプラン</h3>
+        <div class="text-4xl font-black grad-cyan my-5">¥800,000<span class="text-lg text-slate-400 font-normal">〜</span></div>
+        <p class="text-slate-400 text-sm mb-6">業務システム・管理画面・予約管理向け</p>
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-center gap-3 text-sm text-slate-300"><span class="text-cyan-400">✓</span> 業務管理システム</li>
+          <li class="flex items-center gap-3 text-sm text-slate-300"><span class="text-cyan-400">✓</span> 管理画面・ダッシュボード</li>
+          <li class="flex items-center gap-3 text-sm text-slate-300"><span class="text-cyan-400">✓</span> DB設計・API開発</li>
+          <li class="flex items-center gap-3 text-sm text-slate-300"><span class="text-cyan-400">✓</span> 3ヶ月サポート</li>
+          <li class="flex items-center gap-3 text-sm text-slate-300"><span class="text-cyan-400">✓</span> 要件定義・設計込み</li>
+        </ul>
+        <a href="#contact" class="btn-primary w-full justify-center">相談する</a>
+      </div>
+      <!-- DX -->
+      <div class="price-card fade-up fade-up-delay-3">
+        <div class="text-xs font-bold text-slate-400 tracking-widest uppercase mb-4">DX Support Plan</div>
+        <h3 class="text-2xl font-black text-white mb-1">DX支援プラン</h3>
+        <div class="text-4xl font-black grad-cyan my-5">月額¥150,000<span class="text-lg text-slate-400 font-normal">〜</span></div>
+        <p class="text-slate-400 text-sm mb-6">継続的なAI導入・業務改善・保守運用向け</p>
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-center gap-3 text-sm text-slate-300"><span class="text-cyan-400">✓</span> AI・自動化導入支援</li>
+          <li class="flex items-center gap-3 text-sm text-slate-300"><span class="text-cyan-400">✓</span> 継続的な機能改善</li>
+          <li class="flex items-center gap-3 text-sm text-slate-300"><span class="text-cyan-400">✓</span> 月次レポート</li>
+          <li class="flex items-center gap-3 text-sm text-slate-300"><span class="text-cyan-400">✓</span> 専任担当者対応</li>
+          <li class="flex items-center gap-3 text-sm text-slate-300"><span class="text-cyan-400">✓</span> 優先サポート</li>
+        </ul>
+        <a href="#contact" class="btn-outline w-full justify-center">相談する</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TECH STACK ===== -->
+<section id="tech" class="py-24 relative">
+  <div class="section-divider mb-24"></div>
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 fade-up">
+      <div class="section-label">Technology</div>
+      <h2 class="text-3xl md:text-4xl font-black mt-2 font-mono tracking-tight">Technology <span class="grad-text">Stack</span></h2>
+    </div>
+    <div class="space-y-8 fade-up">
+      <div class="glass-card p-8">
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="text-xs font-bold text-cyan-400 tracking-widest uppercase w-24 flex-shrink-0">Frontend</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="tech-tag">⚛️ React</span>
+            <span class="tech-tag">▲ Next.js</span>
+            <span class="tech-tag">🔷 TypeScript</span>
+            <span class="tech-tag">🎨 Tailwind CSS</span>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card p-8">
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="text-xs font-bold text-indigo-400 tracking-widest uppercase w-24 flex-shrink-0">Backend</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="tech-tag">🟢 Node.js</span>
+            <span class="tech-tag">🐍 Python</span>
+            <span class="tech-tag">🔴 Laravel</span>
+            <span class="tech-tag">⚡ FastAPI</span>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card p-8">
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="text-xs font-bold text-purple-400 tracking-widest uppercase w-24 flex-shrink-0">Database</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="tech-tag">🐘 PostgreSQL</span>
+            <span class="tech-tag">🐬 MySQL</span>
+            <span class="tech-tag">🔥 Firebase</span>
+            <span class="tech-tag">⚡ Supabase</span>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card p-8">
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="text-xs font-bold text-green-400 tracking-widest uppercase w-24 flex-shrink-0">AI & Auto</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="tech-tag">🤖 OpenAI API</span>
+            <span class="tech-tag">🧠 Claude API</span>
+            <span class="tech-tag">⚙️ Make</span>
+            <span class="tech-tag">⚡ Zapier</span>
+            <span class="tech-tag">📊 GAS</span>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card p-8">
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="text-xs font-bold text-orange-400 tracking-widest uppercase w-24 flex-shrink-0">Cloud</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="tech-tag">☁️ AWS</span>
+            <span class="tech-tag">▲ Vercel</span>
+            <span class="tech-tag">🌐 Google Cloud</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" class="py-24 relative">
+  <div class="section-divider mb-24"></div>
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center mb-16 fade-up">
+      <div class="section-label">FAQ</div>
+      <h2 class="text-3xl md:text-4xl font-black mt-2">よくある<span class="grad-text">質問</span></h2>
+    </div>
+    <div class="fade-up">
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span>ITに詳しくなくても相談できますか？</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          もちろんです。専門用語を使わず、現場の言葉でヒアリングします。「何が困っているか」から一緒に整理しますので、IT知識がなくてもご安心ください。
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span>既存のExcel業務をシステム化できますか？</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          はい、対応可能です。現在お使いのExcelの構造や業務フローをヒアリングし、必要な機能を整理した上でシステム化の提案を行います。段階的な移行も可能です。
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span>AIを使った業務自動化も可能ですか？</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          はい、OpenAI APIやClaude APIを活用した文章生成・分類・問い合わせ対応などの自動化が可能です。まずはどの業務に活用できるかを一緒に検討します。
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span>小規模な開発から依頼できますか？</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          はい、小さな業務改善ツールや簡易システムからでもご相談いただけます。まずは現状の課題をお聞かせください。規模に合わせた最適な提案をします。
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span>納品後の保守や改善もお願いできますか？</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          はい、納品後の保守・運用サポートも承っています。機能追加、バグ対応、セキュリティ更新など、継続的なサポートプランをご用意しています。
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span>見積もりだけでも相談できますか？</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          もちろんです。見積もりのみのご相談も無料で承っています。概算でのお見積もりから詳細なお見積もりまで、ご要望に応じて対応いたします。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section id="contact" class="py-32 relative overflow-hidden">
+  <div class="section-divider mb-32"></div>
+  <div class="glow-dot w-96 h-96 bg-cyan-500 opacity-10" style="top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+  <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+    <div class="fade-up">
+      <div class="section-label mb-6">Contact</div>
+      <h2 class="text-3xl md:text-5xl font-black mb-6 leading-tight">
+        業務のムダを、<span class="grad-text">成長の仕組みに</span><br>変えませんか？
+      </h2>
+      <p class="text-slate-300 text-lg leading-relaxed mb-12 max-w-2xl mx-auto">
+        まずは現在の業務内容や課題をお聞かせください。<br>
+        必要な機能を整理し、最適なシステム化・自動化の方法をご提案します。
+      </p>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="glass-card p-8 md:p-12 text-left fade-up">
+      <div class="grid md:grid-cols-2 gap-6 mb-6">
+        <div>
+          <label class="block text-sm font-semibold text-slate-300 mb-2">お名前 <span class="text-red-400">*</span></label>
+          <input type="text" class="contact-input" placeholder="山田 太郎">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-300 mb-2">会社名</label>
+          <input type="text" class="contact-input" placeholder="株式会社〇〇">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-300 mb-2">メールアドレス <span class="text-red-400">*</span></label>
+          <input type="email" class="contact-input" placeholder="info@example.com">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-300 mb-2">電話番号</label>
+          <input type="tel" class="contact-input" placeholder="03-0000-0000">
+        </div>
+      </div>
+      <div class="mb-6">
+        <label class="block text-sm font-semibold text-slate-300 mb-2">ご相談内容 <span class="text-red-400">*</span></label>
+        <textarea class="contact-input h-32 resize-none" placeholder="現在の課題や開発したいシステムについてお聞かせください..."></textarea>
+      </div>
+      <div class="flex flex-wrap gap-4 items-center justify-between">
+        <p class="text-xs text-slate-500">※このフォームはデモ用です。実際には送信されません。</p>
+        <button class="btn-primary" onclick="alert('デモサイトのため、送信機能はございません。')">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+          無料相談をする
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-wrap justify-center gap-4 fade-up">
+      <a href="#cases" class="btn-outline">開発実績を見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="border-t border-white/8 pt-16 pb-8 relative">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-4 gap-10 mb-12">
+      <!-- Brand -->
+      <div class="md:col-span-2">
+        <div class="logo-text text-lg mb-4">NEXUS DIGITAL SOLUTIONS</div>
+        <p class="text-slate-400 text-sm leading-relaxed mb-6 max-w-sm">
+          業務のムダを、テクノロジーで仕組みに変える。<br>
+          Webシステム開発・業務自動化・AI導入支援で、企業の成長を支えます。
+        </p>
+        <div class="space-y-1 text-sm text-slate-500">
+          <p>📍 〒000-0000 東京都〇〇区〇〇 0-0-0（架空住所）</p>
+          <p>📞 03-0000-0000（架空番号）</p>
+          <p>✉️ info@nexus-digital.example.com（架空メール）</p>
+          <p>🕐 平日 9:00〜18:00</p>
+        </div>
+      </div>
+      <!-- Links -->
+      <div>
+        <h4 class="text-sm font-bold text-white mb-5 tracking-widest uppercase">Menu</h4>
+        <ul class="space-y-3">
+          <li><a href="#issues" class="text-slate-400 text-sm hover:text-cyan-400 transition-colors">課題解決</a></li>
+          <li><a href="#services" class="text-slate-400 text-sm hover:text-cyan-400 transition-colors">サービス</a></li>
+          <li><a href="#cases" class="text-slate-400 text-sm hover:text-cyan-400 transition-colors">開発実績</a></li>
+          <li><a href="#flow" class="text-slate-400 text-sm hover:text-cyan-400 transition-colors">導入の流れ</a></li>
+          <li><a href="#pricing" class="text-slate-400 text-sm hover:text-cyan-400 transition-colors">料金プラン</a></li>
+          <li><a href="#faq" class="text-slate-400 text-sm hover:text-cyan-400 transition-colors">よくある質問</a></li>
+        </ul>
+      </div>
+      <!-- SNS -->
+      <div>
+        <h4 class="text-sm font-bold text-white mb-5 tracking-widest uppercase">Follow Us</h4>
+        <div class="flex flex-col gap-3">
+          <a href="#" class="flex items-center gap-3 text-slate-400 text-sm hover:text-white transition-colors group">
+            <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-cyan-500/40 transition-colors">𝕏</div>
+            Twitter / X
+          </a>
+          <a href="#" class="flex items-center gap-3 text-slate-400 text-sm hover:text-white transition-colors group">
+            <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-cyan-500/40 transition-colors">in</div>
+            LinkedIn
+          </a>
+          <a href="#" class="flex items-center gap-3 text-slate-400 text-sm hover:text-white transition-colors group">
+            <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-cyan-500/40 transition-colors">▶</div>
+            YouTube
+          </a>
+          <a href="#" class="flex items-center gap-3 text-slate-400 text-sm hover:text-white transition-colors group">
+            <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-cyan-500/40 transition-colors">📝</div>
+            Note
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="section-divider mb-6"></div>
+    <div class="flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+      <p>© 2024 NEXUS DIGITAL SOLUTIONS. All rights reserved.</p>
+      <p class="text-slate-600 border border-slate-700 px-3 py-1 rounded-full">掲載内容はポートフォリオ用の架空情報です</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+// ===== HEADER SCROLL =====
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+});
+
+// ===== MOBILE MENU =====
+function openMobileMenu() {
+  document.getElementById('mobile-menu').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMobileMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ===== FAQ TOGGLE =====
+function toggleFaq(btn) {
+  const answer = btn.nextElementSibling;
+  const isOpen = btn.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.faq-btn').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+  if (!isOpen) {
+    btn.classList.add('open');
+    answer.classList.add('open');
+  }
+}
+
+// ===== SCROLL ANIMATION =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.05, rootMargin: '0px 0px 0px 0px' });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// ===== COUNTER ANIMATION =====
+function animateCounter(el, target, duration = 1800) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) {
+      el.textContent = target.toLocaleString();
+      clearInterval(timer);
+    } else {
+      el.textContent = Math.floor(start).toLocaleString();
+    }
+  }, 16);
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.target);
+      animateCounter(el, target);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+// ===== HERO CANVAS (Particle Network) =====
+const canvas = document.getElementById('hero-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let animId;
+
+function resizeCanvas() {
+  canvas.width = canvas.parentElement.offsetWidth;
+  canvas.height = canvas.parentElement.offsetHeight;
+}
+
+class Particle {
+  constructor() {
+    this.reset();
+  }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.vx = (Math.random() - 0.5) * 0.4;
+    this.vy = (Math.random() - 0.5) * 0.4;
+    this.r = Math.random() * 1.5 + 0.5;
+    this.alpha = Math.random() * 0.5 + 0.1;
+    this.color = Math.random() > 0.5 ? '6,182,212' : '129,140,248';
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+    if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${this.color},${this.alpha})`;
+    ctx.fill();
+  }
+}
+
+function initParticles() {
+  particles = [];
+  const count = Math.min(80, Math.floor(canvas.width * canvas.height / 12000));
+  for (let i = 0; i < count; i++) particles.push(new Particle());
+}
+
+function drawLines() {
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 120) {
+        const alpha = (1 - dist / 120) * 0.12;
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(6,182,212,${alpha})`;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  drawLines();
+  animId = requestAnimationFrame(animate);
+}
+
+resizeCanvas();
+initParticles();
+animate();
+
+window.addEventListener('resize', () => {
+  resizeCanvas();
+  initParticles();
+});
+
+// ===== SMOOTH SCROLL OFFSET =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = 80;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
